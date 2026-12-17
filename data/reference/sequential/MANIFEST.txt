@@ -1,0 +1,24 @@
+Sequential HPF reference outputs
+================================
+
+Generated with src/sequential/SequentialFilter.cpp (zero padding, signed int HPF).
+
+Files per source image:
+  <stem>_hpf.bin     raw signed 32-bit little-endian ints, row-major,
+                     width * height values, no header
+  <stem>_t<T>.png    uint8 edge map, 255 when abs(F) > T else 0
+
+Thresholds: 0, 1, 128, 254, 255
+
+Source images (same pixel data as tests/generate_test_images.py, seed 42):
+  single_pixel.png          1 x 1
+  single_row.png           10 x 1
+  single_column.png         1 x 10
+  small_5x7.png             5 x 7
+  black_8x8.png             8 x 8
+  white_8x8.png             8 x 8
+  checkerboard_256x256.png  256 x 256
+  gradient_513x257.png      513 x 257
+
+All signed HPF buffers and edge maps were verified to match an independent
+NumPy implementation exactly.
