@@ -13,6 +13,24 @@ int resolveThreads(int numThreads)
 {
     return numThreads > 0 ? numThreads : omp_get_max_threads();
 }
+
+// Kept separate from the parallel loop because MSVC optimizes it better there.
+void filterRow(const std::uint8_t* pixels, int w, int h, int y, int* output)
+{
+    for (int x = 0; x < w; ++x)
+    {
+        const std::size_t idx = static_cast<std::size_t>(y) * w + x;
+        int sum = 4 * static_cast<int>(pixels[idx]);
+
+        // Outside the image counts as 0 (zero padding): skip the term.
+        if (y > 0)     sum -= pixels[idx - w];
+        if (y < h - 1) sum -= pixels[idx + w];
+        if (x > 0)     sum -= pixels[idx - 1];
+        if (x < w - 1) sum -= pixels[idx + 1];
+
+        output[idx] = sum;
+    }
+}
 }
 
 bool highPass(const std::uint8_t* pixels, int width, int height,
@@ -37,19 +55,7 @@ bool highPass(const std::uint8_t* pixels, int width, int height,
     #pragma omp parallel for num_threads(threads) schedule(static)
     for (int y = 0; y < h; ++y)
     {
-        for (int x = 0; x < w; ++x)
-        {
-            const std::size_t idx = static_cast<std::size_t>(y) * w + x;
-            int sum = 4 * static_cast<int>(pixels[idx]);
-
-            // Outside the image counts as 0 (zero padding): skip the term.
-            if (y > 0)     sum -= pixels[idx - w];
-            if (y < h - 1) sum -= pixels[idx + w];
-            if (x > 0)     sum -= pixels[idx - 1];
-            if (x < w - 1) sum -= pixels[idx + 1];
-
-            output[idx] = sum;
-        }
+        filterRow(pixels, w, h, y, output);
     }
     return true;
 }
