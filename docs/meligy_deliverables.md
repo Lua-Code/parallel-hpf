@@ -14,7 +14,9 @@ ParallelHPF.exe --mode openmp --threads 4 --input data/input/img.png --output da
 mpiexec -n 4 ParallelHPF.exe --mode mpi --input data/input/img.png --output data/output/mpi.png --threshold 100
 ```
 
-`--threads` is for OpenMP. `mpiexec -n` sets how many MPI processes to start. The threshold must be from 0 to 255.
+`--threads` is for OpenMP; without it, all available threads are used. `mpiexec -n` sets how many MPI processes to start. The threshold must be from 0 to 255. The output file must be `.png` or `.bmp`, because JPEG would change the edge values.
+
+`--hpf-output <file>` is optional. It names the file for the raw signed HPF values, which the correctness tests use.
 
 ## Short presentation
 

@@ -39,7 +39,12 @@ bool saveGrayscaleImage(const string& path, const Image& image, string& error) {
         }
     }
 
-    bool saved = cv::imwrite(path, output);
+    bool saved = false;
+    try {
+        saved = cv::imwrite(path, output);
+    } catch (const cv::Exception&) {
+        saved = false;
+    }
 
     if (saved == false) {
         error = "Could not save output image: " + path;

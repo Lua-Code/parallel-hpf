@@ -1,5 +1,7 @@
 #include "Config.hpp"
 
+#include <algorithm>
+#include <cctype>
 #include <stdexcept>
 
 using namespace std;
@@ -15,6 +17,15 @@ bool readNumber(const char* text, int& value) {
         return false;
     }
 }
+
+// JPEG would change the 0/255 edge values, so only lossless formats are allowed.
+bool hasLosslessExtension(const string& path) {
+    if (path.size() < 4) return false;
+    string extension = path.substr(path.size() - 4);
+    transform(extension.begin(), extension.end(), extension.begin(),
+              [](unsigned char c) { return static_cast<char>(tolower(c)); });
+    return extension == ".png" || extension == ".bmp";
+}
 }
 
 bool parseConfig(int argc, char* argv[], Config& config, string& error) {
@@ -29,6 +40,7 @@ bool parseConfig(int argc, char* argv[], Config& config, string& error) {
         if (option == "--mode") config.mode = value;
         else if (option == "--input") config.inputPath = value;
         else if (option == "--output") config.outputPath = value;
+        else if (option == "--hpf-output") config.hpfOutputPath = value;
         else if (option == "--threads") {
             if (!readNumber(value.c_str(), config.threads) || config.threads < 1) {
                 error = "Thread count must be a whole number above 0";
@@ -53,10 +65,14 @@ bool parseConfig(int argc, char* argv[], Config& config, string& error) {
         error = "Input and output paths are required";
         return false;
     }
+    if (!hasLosslessExtension(config.outputPath)) {
+        error = "Output file must end in .png or .bmp";
+        return false;
+    }
     return true;
 }
 
 string usageText() {
     return "Usage: ParallelHPF.exe --mode sequential|openmp|mpi --input <file> --output <file> "
-        "[--threads <count>] [--threshold 0-255]";
+        "[--threads <count>] [--threshold 0-255] [--hpf-output <file>]";
 }

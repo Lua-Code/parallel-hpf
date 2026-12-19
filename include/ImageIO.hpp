@@ -3,7 +3,5 @@
 #include "Image.hpp"
 #include <string>
 
-using namespace std;
-
-bool loadGrayscaleImage(const string& path, Image& image, string& error);
-bool saveGrayscaleImage(const string& path, const Image& image, string& error);
+bool loadGrayscaleImage(const std::string& path, Image& image, std::string& error);
+bool saveGrayscaleImage(const std::string& path, const Image& image, std::string& error);
