@@ -19,8 +19,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{D982837A
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "results", "results", "{93361703-8227-435A-AEA7-146EB10F3F5D}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "scripts", "scripts", "{52AC4C29-B19D-418F-A975-17288E972523}"
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "input", "input", "{0D8269A7-4119-4E3B-B5BF-A479DD0876F1}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "output", "output", "{D35980C1-3D05-41F7-AE09-425DE0C5D077}"
@@ -30,8 +28,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "docs", "docs", "{9586248F-D
 		docs\architecture.md = docs\architecture.md
 		docs\team_tasks.md = docs\team_tasks.md
 	EndProjectSection
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "report", "report", "{D451E0BD-BA09-479F-A787-7400E37FBC5B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -49,10 +45,8 @@ Global
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{93361703-8227-435A-AEA7-146EB10F3F5D} = {0EB2E98E-0FDC-4DCE-AB40-F6373D440A33}
-		{52AC4C29-B19D-418F-A975-17288E972523} = {0EB2E98E-0FDC-4DCE-AB40-F6373D440A33}
 		{0D8269A7-4119-4E3B-B5BF-A479DD0876F1} = {8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}
 		{D35980C1-3D05-41F7-AE09-425DE0C5D077} = {8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}
-		{D451E0BD-BA09-479F-A787-7400E37FBC5B} = {9586248F-D3B0-4BAC-8B49-52F768094EFC}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {2C2725B7-57B8-431E-B9EF-1BF8230E1DBD}

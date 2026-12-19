@@ -89,8 +89,7 @@ ParallelHPF/
 │   └── results/
 └── docs/
     ├── architecture.md
-    ├── team_tasks.md
-    └── report/
+    └── team_tasks.md
 ```
 
 ## Implementation Guidelines
