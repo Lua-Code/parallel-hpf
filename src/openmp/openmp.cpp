@@ -57,6 +57,10 @@ bool highPass(const std::uint8_t* pixels, int width, int height,
 bool threshold(const int* filtered, std::size_t count, int thresholdValue,
                std::uint8_t* output, int numThreads)
 {
+    if (thresholdValue < 0 || thresholdValue > 255)
+    {
+        return false;
+    }
     if (count > 0 && (filtered == nullptr || output == nullptr))
     {
         return false;

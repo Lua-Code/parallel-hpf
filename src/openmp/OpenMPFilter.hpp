@@ -11,7 +11,7 @@ namespace hpf_openmp
 bool highPass(const std::uint8_t* pixels, int width, int height,
               int* output, int numThreads = 0);
 
-// output must have room for count bytes. thresholdValue is expected in 0..255.
+// output must have room for count bytes. thresholdValue must be in 0..255.
 bool threshold(const int* filtered, std::size_t count, int thresholdValue,
                std::uint8_t* output, int numThreads = 0);
 }
@@ -41,6 +41,9 @@ inline void applyOpenMPThreshold(const std::vector<int>& filtered,
                                  int thresholdValue, int numThreads = 0)
 {
     output.resize(filtered.size());
-    hpf_openmp::threshold(filtered.data(), filtered.size(), thresholdValue,
-                          output.data(), numThreads);
+    if (!hpf_openmp::threshold(filtered.data(), filtered.size(),
+                               thresholdValue, output.data(), numThreads))
+    {
+        output.clear();
+    }
 }
