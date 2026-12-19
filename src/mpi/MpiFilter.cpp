@@ -8,24 +8,25 @@ namespace
 {
 constexpr int ROOT_RANK = 0;
 
-DistributionStatus allocateResults(const LocalImage& localImage,
+DistributionStatus allocateResults(int width, int height, int ownedRows,
+                                   bool isRoot,
                                    std::vector<int>& localResult,
                                    std::vector<std::uint8_t>& localEdges,
                                    std::vector<std::uint8_t>& rootEdges,
                                    std::vector<int>* rootFiltered)
 {
-    const std::size_t width = static_cast<std::size_t>(localImage.width);
+    const std::size_t rowLength = static_cast<std::size_t>(width);
 
     try
     {
-        localResult.resize(localImage.partition.ownedRows * width);
+        localResult.resize(ownedRows * rowLength);
         localEdges.resize(localResult.size());
-        if (localImage.rank == ROOT_RANK)
+        if (isRoot)
         {
-            rootEdges.resize(localImage.height * width);
+            rootEdges.resize(height * rowLength);
             if (rootFiltered != nullptr)
             {
-                rootFiltered->resize(localImage.height * width);
+                rootFiltered->resize(height * rowLength);
             }
         }
     }
@@ -94,14 +95,52 @@ DistributionStatus applyMpiFilterAndThreshold(
     }
     timings = MpiFilterTimings{};
 
-    // The root decides both settings, so all ranks make the same MPI calls.
-    int settings[2] = {thresholdValue, rootFiltered != nullptr ? 1 : 0};
-    MPI_Bcast(settings, 2, MPI_INT, ROOT_RANK, comm);
-    const int sharedThreshold = settings[0];
-    const bool gatherFiltered = settings[1] != 0;
-    if (sharedThreshold < 0 || sharedThreshold > 255)
+    int rank = 0;
+    int worldSize = 0;
+    MPI_Comm_rank(comm, &rank);
+    MPI_Comm_size(comm, &worldSize);
+
+    // The root decides every setting, so all ranks make the same MPI calls.
+    int settings[5] = {};
+    if (rank == ROOT_RANK)
     {
-        return DistributionStatus::InvalidThreshold;
+        const DistributionStatus inputStatus =
+            (thresholdValue < 0 || thresholdValue > 255)
+                ? DistributionStatus::InvalidThreshold
+                : validateImage(width, height, rootPixels.size());
+        settings[0] = static_cast<int>(inputStatus);
+        settings[1] = thresholdValue;
+        settings[2] = rootFiltered != nullptr ? 1 : 0;
+        settings[3] = width;
+        settings[4] = height;
+    }
+    MPI_Bcast(settings, 5, MPI_INT, ROOT_RANK, comm);
+    if (settings[0] != static_cast<int>(DistributionStatus::Success))
+    {
+        return static_cast<DistributionStatus>(settings[0]);
+    }
+    const int sharedThreshold = settings[1];
+    const bool gatherFiltered = settings[2] != 0;
+
+    // Result buffers are allocated before timing, as in the other versions.
+    const RowPartition partition =
+        computeRowPartition(settings[4], worldSize, rank);
+    std::vector<int> localResult;
+    std::vector<std::uint8_t> localEdges;
+    const int localCode = static_cast<int>(
+        allocateResults(settings[3], settings[4], partition.ownedRows,
+                        rank == ROOT_RANK, localResult, localEdges, rootEdges,
+                        rootFiltered));
+    int globalCode = 0;
+    MPI_Allreduce(&localCode, &globalCode, 1, MPI_INT, MPI_MAX, comm);
+    if (globalCode != static_cast<int>(DistributionStatus::Success))
+    {
+        rootEdges.clear();
+        if (rootFiltered != nullptr)
+        {
+            rootFiltered->clear();
+        }
+        return static_cast<DistributionStatus>(globalCode);
     }
 
     MPI_Barrier(comm);
@@ -119,23 +158,6 @@ DistributionStatus applyMpiFilterAndThreshold(
     exchangeHaloRows(localImage, comm);
     const double exchangedTime = MPI_Wtime();
 
-    std::vector<int> localResult;
-    std::vector<std::uint8_t> localEdges;
-    const int localCode = static_cast<int>(allocateResults(
-        localImage, localResult, localEdges, rootEdges, rootFiltered));
-    int globalCode = 0;
-    MPI_Allreduce(&localCode, &globalCode, 1, MPI_INT, MPI_MAX, comm);
-    if (globalCode != static_cast<int>(DistributionStatus::Success))
-    {
-        rootEdges.clear();
-        if (rootFiltered != nullptr)
-        {
-            rootFiltered->clear();
-        }
-        return static_cast<DistributionStatus>(globalCode);
-    }
-
-    const double computeStartTime = MPI_Wtime();
     computeHighPass(localImage, localResult);
     const double computedTime = MPI_Wtime();
 
@@ -154,7 +176,7 @@ DistributionStatus applyMpiFilterAndThreshold(
 
     const double localTimes[6] = {
         distributedTime - startTime, exchangedTime - distributedTime,
-        computedTime - computeStartTime, thresholdedTime - computedTime,
+        computedTime - exchangedTime, thresholdedTime - computedTime,
         endTime - thresholdedTime, endTime - startTime};
     double slowestTimes[6] = {};
     MPI_Reduce(localTimes, slowestTimes, 6, MPI_DOUBLE, MPI_MAX, ROOT_RANK, comm);

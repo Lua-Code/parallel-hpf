@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{7B4E0C52-3A1D-4F6E-9C08-5D2F8A61E3B7}</ProjectGuid>
+    <RootNamespace>ParallelHPF</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)'=='Debug'">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)'=='Release'">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <!--
+    Dependencies (see "Build Requirements" in README.md):
+      OPENCV_DIR     environment variable, e.g. C:\opencv\build\x64\vc16
+      OpenCVVersion  environment variable, only if not using OpenCV 4.10.0
+      MS-MPI SDK     its installer sets MSMPI_INC and MSMPI_LIB64
+  -->
+  <PropertyGroup Label="Dependencies">
+    <OpenCVVersion Condition="'$(OpenCVVersion)'==''">4100</OpenCVVersion>
+    <OpenCVName Condition="'$(Configuration)'=='Debug'">opencv_world$(OpenCVVersion)d</OpenCVName>
+    <OpenCVName Condition="'$(Configuration)'=='Release'">opencv_world$(OpenCVVersion)</OpenCVName>
+    <MpiInclude>$(MSMPI_INC)</MpiInclude>
+    <MpiInclude Condition="'$(MpiInclude)'==''">$(MSBuildProgramFiles32)\Microsoft SDKs\MPI\Include\</MpiInclude>
+    <MpiLib>$(MSMPI_LIB64)</MpiLib>
+    <MpiLib Condition="'$(MpiLib)'==''">$(MSBuildProgramFiles32)\Microsoft SDKs\MPI\Lib\x64\</MpiLib>
+    <ExternalIncludePath>$(OPENCV_DIR)\..\..\include;$(MpiInclude);$(ExternalIncludePath)</ExternalIncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <OpenMPSupport>true</OpenMPSupport>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <AdditionalLibraryDirectories>$(OPENCV_DIR)\lib;$(MpiLib);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>$(OpenCVName).lib;msmpi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\common\Config.cpp" />
+    <ClCompile Include="src\common\ImageIO.cpp" />
+    <ClCompile Include="src\sequential\SequentialFilter.cpp" />
+    <ClCompile Include="src\openmp\openmp.cpp" />
+    <ClCompile Include="src\mpi\MpiDistribution.cpp" />
+    <ClCompile Include="src\mpi\MpiFilter.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\Config.hpp" />
+    <ClInclude Include="include\Image.hpp" />
+    <ClInclude Include="include\ImageIO.hpp" />
+    <ClInclude Include="include\Timer.hpp" />
+    <ClInclude Include="src\sequential\SequentialFilter.hpp" />
+    <ClInclude Include="src\openmp\OpenMPFilter.hpp" />
+    <ClInclude Include="src\mpi\MpiDistribution.hpp" />
+    <ClInclude Include="src\mpi\MpiFilter.hpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="CheckDependencies" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(OPENCV_DIR)'==''" Text="Set the OPENCV_DIR environment variable to your OpenCV folder (for example C:\opencv\build\x64\vc16), then restart Visual Studio." />
+    <Error Condition="!Exists('$(OPENCV_DIR)\lib\$(OpenCVName).lib')" Text="$(OpenCVName).lib was not found in $(OPENCV_DIR)\lib. Check OPENCV_DIR, or set OpenCVVersion if you do not use OpenCV 4.10.0." />
+    <Error Condition="!Exists('$(MpiInclude)mpi.h')" Text="The MS-MPI SDK was not found. Install msmpisdk.msi, then restart Visual Studio." />
+  </Target>
+  <Target Name="CopyOpenCV" AfterTargets="Build">
+    <Copy SourceFiles="$(OPENCV_DIR)\bin\$(OpenCVName).dll" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
