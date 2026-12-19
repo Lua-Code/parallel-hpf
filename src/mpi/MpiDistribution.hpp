@@ -12,7 +12,8 @@ enum class DistributionStatus : int
     InvalidDimensions = 1,
     ImageTooLarge = 2,
     BufferSizeMismatch = 3,
-    AllocationFailed = 4
+    AllocationFailed = 4,
+    InvalidThreshold = 5
 };
 
 struct RowPartition
