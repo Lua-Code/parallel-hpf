@@ -1,11 +1,58 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.13.35931.197 d17.13
+VisualStudioVersion = 17.13.35931.197
 MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ParallelHPF", "ParallelHPF.vcxproj", "{7B4E0C52-3A1D-4F6E-9C08-5D2F8A61E3B7}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "data", "data", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "common", "common", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "benchmarks", "benchmarks", "{0EB2E98E-0FDC-4DCE-AB40-F6373D440A33}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "include", "include", "{26AB73D7-5761-4775-A5BA-56257597C8AE}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{732DFFAB-F252-49B3-81BC-2ABA3E340967}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{D982837A-4055-49C1-AC50-F8601D709BE1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "results", "results", "{93361703-8227-435A-AEA7-146EB10F3F5D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "scripts", "scripts", "{52AC4C29-B19D-418F-A975-17288E972523}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "input", "input", "{0D8269A7-4119-4E3B-B5BF-A479DD0876F1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "output", "output", "{D35980C1-3D05-41F7-AE09-425DE0C5D077}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "docs", "docs", "{9586248F-D3B0-4BAC-8B49-52F768094EFC}"
+	ProjectSection(SolutionItems) = preProject
+		docs\architecture.md = docs\architecture.md
+		docs\team_tasks.md = docs\team_tasks.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "report", "report", "{D451E0BD-BA09-479F-A787-7400E37FBC5B}"
+EndProject
 Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7B4E0C52-3A1D-4F6E-9C08-5D2F8A61E3B7}.Debug|x64.ActiveCfg = Debug|x64
+		{7B4E0C52-3A1D-4F6E-9C08-5D2F8A61E3B7}.Debug|x64.Build.0 = Debug|x64
+		{7B4E0C52-3A1D-4F6E-9C08-5D2F8A61E3B7}.Release|x64.ActiveCfg = Release|x64
+		{7B4E0C52-3A1D-4F6E-9C08-5D2F8A61E3B7}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{93361703-8227-435A-AEA7-146EB10F3F5D} = {0EB2E98E-0FDC-4DCE-AB40-F6373D440A33}
+		{52AC4C29-B19D-418F-A975-17288E972523} = {0EB2E98E-0FDC-4DCE-AB40-F6373D440A33}
+		{0D8269A7-4119-4E3B-B5BF-A479DD0876F1} = {8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}
+		{D35980C1-3D05-41F7-AE09-425DE0C5D077} = {8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}
+		{D451E0BD-BA09-479F-A787-7400E37FBC5B} = {9586248F-D3B0-4BAC-8B49-52F768094EFC}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {2C2725B7-57B8-431E-B9EF-1BF8230E1DBD}

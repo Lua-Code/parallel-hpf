@@ -71,13 +71,12 @@ ParallelHPF/
 ├── README.md
 ├── .gitignore
 ├── include/
+│   ├── Config.hpp
 │   ├── Image.hpp
 │   ├── ImageIO.hpp
-│   ├── Filter.hpp
-│   ├── EdgeDetection.hpp
-│   ├── Config.hpp
 │   └── Timer.hpp
 ├── src/
+│   ├── main.cpp
 │   ├── common/
 │   ├── sequential/
 │   ├── openmp/
@@ -103,7 +102,6 @@ Shared components will handle functionality used by all implementations, such as
 * Image loading and saving.
 * Image representation and data handling.
 * Configuration and input validation.
-* Edge detection threshold logic.
 * Execution time measurement.
 
 ### Sequential
@@ -139,7 +137,22 @@ The project is developed using:
 * OpenMP for shared-memory parallelism.
 * Microsoft MPI (MS-MPI) for distributed-memory parallelism.
 
-Dependency paths and build configurations will be documented after the initial environment setup.
+### Setup
+
+1. Install Visual Studio 2022 with the **Desktop development with C++** workload.
+2. Install MS-MPI: both `msmpisetup.exe` (runtime) and `msmpisdk.msi` (SDK).
+3. Download OpenCV 4.10.0 for Windows and extract it, for example to `C:\opencv`.
+4. Set the `OPENCV_DIR` environment variable to the `vc16` folder, then restart Visual Studio:
+
+   ```powershell
+   setx OPENCV_DIR "C:\opencv\build\x64\vc16"
+   ```
+
+   For another OpenCV version, also set `OpenCVVersion` to the number in the library name (for example `4110` for `opencv_world4110.lib`).
+
+### Build
+
+Open `ParallelHPF.sln`, select **Release | x64**, and build. The program is created at `x64\Release\ParallelHPF.exe`. Use Release for all timing measurements.
 
 ## Testing and Benchmarking
 
@@ -166,22 +179,36 @@ The results will be used to calculate speedup and compare parallel performance.
 
 ## Running the Application
 
-The intended interface uses a mode argument to select an implementation.
-
-Example commands (the exact command-line interface is still to be implemented):
+Run from the repository root:
 
 ```bash
 # Sequential
-ParallelHPF.exe --mode sequential
+x64\Release\ParallelHPF.exe --mode sequential --input data/input/img.png --output data/output/seq.png --threshold 100
 
 # OpenMP
-ParallelHPF.exe --mode openmp --threads 4
+x64\Release\ParallelHPF.exe --mode openmp --threads 4 --input data/input/img.png --output data/output/omp.png --threshold 100
 
-# MPI (Windows MS-MPI)
-mpiexec -n 4 ParallelHPF.exe --mode mpi
+# MPI
+mpiexec -n 4 x64\Release\ParallelHPF.exe --mode mpi --input data/input/img.png --output data/output/mpi.png --threshold 100
 ```
 
-Input image, output location, and threshold options will be added to the final command-line interface.
+| Option | Meaning |
+| --- | --- |
+| `--mode` | `sequential`, `openmp`, or `mpi` (required) |
+| `--input` | Input image; colour images are converted to grayscale (required) |
+| `--output` | Edge map, `.png` or `.bmp` (required) |
+| `--threshold` | `0`-`255`, default `100` |
+| `--threads` | OpenMP thread count; default is all available threads |
+| `--hpf-image` | Optional viewable HPF image, `.png` or `.bmp`; mid-grey means no response |
+| `--hpf-output` | Optional raw signed HPF values (32-bit integers), used by the tests |
+
+The output folder must already exist. Each run prints its timings in milliseconds:
+
+```text
+TIMING hpf_ms=... threshold_ms=... total_ms=...
+```
+
+Timings exclude image loading, saving, and result buffer allocation. In MPI mode, `total_ms` includes communication, and a second line lists the scatter, halo exchange, and gather times.
 
 ## Team Workflow
 
@@ -206,4 +233,4 @@ See `docs/team_tasks.md` for the task distribution.
 
 ---
 
-**Project Status:** Initial setup and architecture preparation.
+**Project Status:** All three modes are integrated into one application.
