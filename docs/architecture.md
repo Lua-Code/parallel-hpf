@@ -129,3 +129,39 @@ Contains functionality shared by all execution modes.
 **Responsibilities:**
 * Image data representation.
 * Image loading.
+* Grayscale conversion.
+* Image saving.
+* Command-line parsing and input validation.
+* Execution time measurement.
+
+OpenCV is used only here, for loading, grayscale conversion, and saving.
+
+### 4.2 Processing Layer
+
+Contains one implementation of the HPF and threshold stages per execution mode. All three follow the same kernel, zero padding, signed `int` output, and strict `>` comparison.
+
+| Mode | Location | Approach |
+| :--- | :--- | :--- |
+| **Sequential** | `src/sequential/` | Single-threaded loop over all pixels; the reference for correctness |
+| **OpenMP** | `src/openmp/` | Work is split among threads; the input is read-only and each thread writes only its own output pixels |
+| **MPI** | `src/mpi/` | Rows are split among processes, with one halo row exchanged between neighbours |
+
+**MPI design:**
+* `MPI_Scatterv` and `MPI_Gatherv` handle heights that do not divide evenly among processes.
+* Each process thresholds its own rows before the edge map is gathered.
+* Processes without rows (more processes than rows) stay idle but still take part in collective calls.
+
+### 4.3 Application Layer
+
+Contains the program entry point. It reads the configuration, loads the image, runs the selected mode, and saves the result.
+
+* The mode is selected with `--mode sequential|openmp|mpi`.
+* The thread count is set with `--threads`; the process count is set with `mpiexec -n`.
+* MPI is initialized only in MPI mode, so the other modes run without `mpiexec`.
+* In MPI mode, only the root process writes output.
+
+---
+
+## 5. Correctness
+
+OpenMP and MPI must match Sequential exactly, for both the signed filtered image and the edge map.

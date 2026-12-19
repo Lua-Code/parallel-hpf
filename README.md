@@ -34,14 +34,14 @@ The filter emphasizes intensity changes and edges while suppressing uniform regi
 
 ### Border Handling
 
-The implementation will use one consistent border-handling method across all three versions.
+All three versions use **zero padding**: pixels outside the image count as `0`.
 
 The assignment permits:
 
 * Zero padding
 * Border replication
 
-The final choice will be documented here once agreed upon.
+The team chose zero padding.
 
 ## Additional Feature: Adjustable-Threshold Edge Detection
 
@@ -90,7 +90,7 @@ ParallelHPF/
 │   └── results/
 └── docs/
     ├── architecture.md
-    ├── team-tasks.md
+    ├── team_tasks.md
     └── report/
 ```
 
@@ -191,7 +191,7 @@ Input image, output location, and threshold options will be added to the final c
 * Changes are integrated into the main branch after review and testing.
 * Shared interfaces should be agreed upon before parallel implementations are developed independently.
 
-See `docs/team-tasks.md` for the task distribution.
+See `docs/team_tasks.md` for the task distribution.
 
 ## Deliverables
 
