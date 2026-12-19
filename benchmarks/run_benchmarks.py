@@ -27,7 +27,8 @@ EXE = Path(args.exe).resolve()
 IMAGES = [
     "checkerboard_256x256.png",
     "medium_1920x1080.png",
-    "large_3840x2160.png"
+    "large_3840x2160.png",
+    "huge_7680x4320.png"
 ]
 
 raw_results = []

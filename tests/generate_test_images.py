@@ -80,4 +80,10 @@ save_image(
     rng.integers(0, 256, size=(2160, 3840), dtype=np.uint8)
 )
 
+# 11. 8K benchmark image
+save_image(
+    "huge_7680x4320.png",
+    rng.integers(0, 256, size=(4320, 7680), dtype=np.uint8)
+)
+
 print("\nAll test images generated successfully!")
