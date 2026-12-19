@@ -7,26 +7,149 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ParallelHPF", "ParallelHPF.
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "data", "data", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "common", "common", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "benchmarks", "benchmarks", "{0EB2E98E-0FDC-4DCE-AB40-F6373D440A33}"
+	ProjectSection(SolutionItems) = preProject
+		benchmarks\benchmark_openmp.py = benchmarks\benchmark_openmp.py
+		benchmarks\plot_results.py = benchmarks\plot_results.py
+		benchmarks\run_benchmarks.py = benchmarks\run_benchmarks.py
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "include", "include", "{26AB73D7-5761-4775-A5BA-56257597C8AE}"
+	ProjectSection(SolutionItems) = preProject
+		include\Config.hpp = include\Config.hpp
+		include\Image.hpp = include\Image.hpp
+		include\ImageIO.hpp = include\ImageIO.hpp
+		include\Timer.hpp = include\Timer.hpp
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{732DFFAB-F252-49B3-81BC-2ABA3E340967}"
+	ProjectSection(SolutionItems) = preProject
+		src\main.cpp = src\main.cpp
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{D982837A-4055-49C1-AC50-F8601D709BE1}"
+	ProjectSection(SolutionItems) = preProject
+		tests\compare_results.py = tests\compare_results.py
+		tests\generate_test_images.py = tests\generate_test_images.py
+		tests\openmp_test_adapter.cpp = tests\openmp_test_adapter.cpp
+		tests\reference_hpf.py = tests\reference_hpf.py
+		tests\run_tests.py = tests\run_tests.py
+		tests\test_openmp.py = tests\test_openmp.py
+		tests\visualize_results.py = tests\visualize_results.py
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "results", "results", "{93361703-8227-435A-AEA7-146EB10F3F5D}"
+	ProjectSection(SolutionItems) = preProject
+		benchmarks\results\benchmark_summary.csv = benchmarks\results\benchmark_summary.csv
+		benchmarks\results\raw_timings.csv = benchmarks\results\raw_timings.csv
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "input", "input", "{0D8269A7-4119-4E3B-B5BF-A479DD0876F1}"
+	ProjectSection(SolutionItems) = preProject
+		data\input\photo.png = data\input\photo.png
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "output", "output", "{D35980C1-3D05-41F7-AE09-425DE0C5D077}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "docs", "docs", "{9586248F-D3B0-4BAC-8B49-52F768094EFC}"
 	ProjectSection(SolutionItems) = preProject
 		docs\architecture.md = docs\architecture.md
+		docs\meligy_deliverables.md = docs\meligy_deliverables.md
 		docs\team_tasks.md = docs\team_tasks.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "graphs", "graphs", "{96D3019F-A2FD-44D1-BF07-8D494EAEA34B}"
+	ProjectSection(SolutionItems) = preProject
+		benchmarks\results\graphs\checkerboard_256x256_performance.png = benchmarks\results\graphs\checkerboard_256x256_performance.png
+		benchmarks\results\graphs\huge_7680x4320_performance.png = benchmarks\results\graphs\huge_7680x4320_performance.png
+		benchmarks\results\graphs\large_3840x2160_performance.png = benchmarks\results\graphs\large_3840x2160_performance.png
+		benchmarks\results\graphs\medium_1920x1080_performance.png = benchmarks\results\graphs\medium_1920x1080_performance.png
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "reference", "reference", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "sequential", "sequential", "{05F8FCAA-BBCE-4B79-9122-97CBF3B6AC5C}"
+	ProjectSection(SolutionItems) = preProject
+		data\reference\sequential\black_8x8_hpf.bin = data\reference\sequential\black_8x8_hpf.bin
+		data\reference\sequential\black_8x8_t0.png = data\reference\sequential\black_8x8_t0.png
+		data\reference\sequential\black_8x8_t1.png = data\reference\sequential\black_8x8_t1.png
+		data\reference\sequential\black_8x8_t128.png = data\reference\sequential\black_8x8_t128.png
+		data\reference\sequential\black_8x8_t254.png = data\reference\sequential\black_8x8_t254.png
+		data\reference\sequential\black_8x8_t255.png = data\reference\sequential\black_8x8_t255.png
+		data\reference\sequential\checkerboard_256x256_hpf.bin = data\reference\sequential\checkerboard_256x256_hpf.bin
+		data\reference\sequential\checkerboard_256x256_t0.png = data\reference\sequential\checkerboard_256x256_t0.png
+		data\reference\sequential\checkerboard_256x256_t1.png = data\reference\sequential\checkerboard_256x256_t1.png
+		data\reference\sequential\checkerboard_256x256_t128.png = data\reference\sequential\checkerboard_256x256_t128.png
+		data\reference\sequential\checkerboard_256x256_t254.png = data\reference\sequential\checkerboard_256x256_t254.png
+		data\reference\sequential\checkerboard_256x256_t255.png = data\reference\sequential\checkerboard_256x256_t255.png
+		data\reference\sequential\gradient_513x257_hpf.bin = data\reference\sequential\gradient_513x257_hpf.bin
+		data\reference\sequential\gradient_513x257_t0.png = data\reference\sequential\gradient_513x257_t0.png
+		data\reference\sequential\gradient_513x257_t1.png = data\reference\sequential\gradient_513x257_t1.png
+		data\reference\sequential\gradient_513x257_t128.png = data\reference\sequential\gradient_513x257_t128.png
+		data\reference\sequential\gradient_513x257_t254.png = data\reference\sequential\gradient_513x257_t254.png
+		data\reference\sequential\gradient_513x257_t255.png = data\reference\sequential\gradient_513x257_t255.png
+		data\reference\sequential\MANIFEST.txt = data\reference\sequential\MANIFEST.txt
+		data\reference\sequential\single_column_hpf.bin = data\reference\sequential\single_column_hpf.bin
+		data\reference\sequential\single_column_t0.png = data\reference\sequential\single_column_t0.png
+		data\reference\sequential\single_column_t1.png = data\reference\sequential\single_column_t1.png
+		data\reference\sequential\single_column_t128.png = data\reference\sequential\single_column_t128.png
+		data\reference\sequential\single_column_t254.png = data\reference\sequential\single_column_t254.png
+		data\reference\sequential\single_column_t255.png = data\reference\sequential\single_column_t255.png
+		data\reference\sequential\single_pixel_hpf.bin = data\reference\sequential\single_pixel_hpf.bin
+		data\reference\sequential\single_pixel_t0.png = data\reference\sequential\single_pixel_t0.png
+		data\reference\sequential\single_pixel_t1.png = data\reference\sequential\single_pixel_t1.png
+		data\reference\sequential\single_pixel_t128.png = data\reference\sequential\single_pixel_t128.png
+		data\reference\sequential\single_pixel_t254.png = data\reference\sequential\single_pixel_t254.png
+		data\reference\sequential\single_pixel_t255.png = data\reference\sequential\single_pixel_t255.png
+		data\reference\sequential\single_row_hpf.bin = data\reference\sequential\single_row_hpf.bin
+		data\reference\sequential\single_row_t0.png = data\reference\sequential\single_row_t0.png
+		data\reference\sequential\single_row_t1.png = data\reference\sequential\single_row_t1.png
+		data\reference\sequential\single_row_t128.png = data\reference\sequential\single_row_t128.png
+		data\reference\sequential\single_row_t254.png = data\reference\sequential\single_row_t254.png
+		data\reference\sequential\single_row_t255.png = data\reference\sequential\single_row_t255.png
+		data\reference\sequential\small_5x7_hpf.bin = data\reference\sequential\small_5x7_hpf.bin
+		data\reference\sequential\small_5x7_t0.png = data\reference\sequential\small_5x7_t0.png
+		data\reference\sequential\small_5x7_t1.png = data\reference\sequential\small_5x7_t1.png
+		data\reference\sequential\small_5x7_t128.png = data\reference\sequential\small_5x7_t128.png
+		data\reference\sequential\small_5x7_t254.png = data\reference\sequential\small_5x7_t254.png
+		data\reference\sequential\small_5x7_t255.png = data\reference\sequential\small_5x7_t255.png
+		data\reference\sequential\white_8x8_hpf.bin = data\reference\sequential\white_8x8_hpf.bin
+		data\reference\sequential\white_8x8_t0.png = data\reference\sequential\white_8x8_t0.png
+		data\reference\sequential\white_8x8_t1.png = data\reference\sequential\white_8x8_t1.png
+		data\reference\sequential\white_8x8_t128.png = data\reference\sequential\white_8x8_t128.png
+		data\reference\sequential\white_8x8_t254.png = data\reference\sequential\white_8x8_t254.png
+		data\reference\sequential\white_8x8_t255.png = data\reference\sequential\white_8x8_t255.png
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "common", "common", "{87A97283-3C08-4051-ABA2-EC49CB270C31}"
+	ProjectSection(SolutionItems) = preProject
+		src\common\Config.cpp = src\common\Config.cpp
+		src\common\ImageIO.cpp = src\common\ImageIO.cpp
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "mpi", "mpi", "{084D9FAC-A55F-4FB4-A3F6-5EB8A78CD300}"
+	ProjectSection(SolutionItems) = preProject
+		src\mpi\MpiDistribution.cpp = src\mpi\MpiDistribution.cpp
+		src\mpi\MpiDistribution.hpp = src\mpi\MpiDistribution.hpp
+		src\mpi\MpiFilter.cpp = src\mpi\MpiFilter.cpp
+		src\mpi\MpiFilter.hpp = src\mpi\MpiFilter.hpp
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "openmp", "openmp", "{327EEF51-C735-4C72-8F8F-BBE4A45E5244}"
+	ProjectSection(SolutionItems) = preProject
+		src\openmp\openmp.cpp = src\openmp\openmp.cpp
+		src\openmp\OpenMPFilter.hpp = src\openmp\OpenMPFilter.hpp
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "sequential", "sequential", "{24D29367-6754-4F7D-B646-C278235874DF}"
+	ProjectSection(SolutionItems) = preProject
+		src\sequential\SequentialFilter.cpp = src\sequential\SequentialFilter.cpp
+		src\sequential\SequentialFilter.hpp = src\sequential\SequentialFilter.hpp
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "correctness", "correctness", "{498B9554-FA95-4E48-9327-8BA904403353}"
+	ProjectSection(SolutionItems) = preProject
+		tests\correctness\openmp_correctness.csv = tests\correctness\openmp_correctness.csv
 	EndProjectSection
 EndProject
 Global
@@ -47,6 +170,14 @@ Global
 		{93361703-8227-435A-AEA7-146EB10F3F5D} = {0EB2E98E-0FDC-4DCE-AB40-F6373D440A33}
 		{0D8269A7-4119-4E3B-B5BF-A479DD0876F1} = {8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}
 		{D35980C1-3D05-41F7-AE09-425DE0C5D077} = {8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}
+		{96D3019F-A2FD-44D1-BF07-8D494EAEA34B} = {93361703-8227-435A-AEA7-146EB10F3F5D}
+		{02EA681E-C7D8-13C7-8484-4AC65E1B71E8} = {8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}
+		{05F8FCAA-BBCE-4B79-9122-97CBF3B6AC5C} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{87A97283-3C08-4051-ABA2-EC49CB270C31} = {732DFFAB-F252-49B3-81BC-2ABA3E340967}
+		{084D9FAC-A55F-4FB4-A3F6-5EB8A78CD300} = {732DFFAB-F252-49B3-81BC-2ABA3E340967}
+		{327EEF51-C735-4C72-8F8F-BBE4A45E5244} = {732DFFAB-F252-49B3-81BC-2ABA3E340967}
+		{24D29367-6754-4F7D-B646-C278235874DF} = {732DFFAB-F252-49B3-81BC-2ABA3E340967}
+		{498B9554-FA95-4E48-9327-8BA904403353} = {D982837A-4055-49C1-AC50-F8601D709BE1}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {2C2725B7-57B8-431E-B9EF-1BF8230E1DBD}
